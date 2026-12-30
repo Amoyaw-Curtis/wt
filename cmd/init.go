@@ -22,7 +22,7 @@ func init() {
 const shellWrapper = `wt() {
   local cd_file target rc
   cd_file=$(mktemp) || return 1
-  WT_CD_FILE="$cd_file" wt-bin "$@"
+  WT_CD_FILE="$cd_file" command wt "$@"
   rc=$?
   if [[ -s "$cd_file" ]]; then
     target=$(cat "$cd_file")

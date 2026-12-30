@@ -1,17 +1,23 @@
 # wt
 
-A fast Git worktree CLI wrapper (`wt-bin` + shell `wt()` function) with `fzf` switching, automatic `.env*` / `node_modules` hydration, and PR-friendly cleanup.
+A fast Git worktree CLI wrapper (`wt` binary + shell `wt()` function) with `fzf` switching, automatic `.env*` / `node_modules` hydration, and PR-friendly cleanup.
 
 ## Install
 
 ```bash
-go build -o ~/.local/bin/wt-bin .
+go install github.com/Amoyaw-Curtis/wt@latest
+```
+
+Or build from source:
+
+```bash
+go build -o ~/.local/bin/wt .
 ```
 
 Add to `~/.zshrc` (or `~/.bashrc`):
 
 ```zsh
-eval "$(wt-bin init zsh)"
+eval "$(command wt init zsh)"
 ```
 
 ## Commands

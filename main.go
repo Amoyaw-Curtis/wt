@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"wt-bin/cmd"
+	"github.com/Amoyaw-Curtis/wt/cmd"
 )
 
 func main() {

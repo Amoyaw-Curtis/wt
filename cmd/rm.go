@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"wt-bin/internal/env"
-	"wt-bin/internal/fzf"
-	"wt-bin/internal/git"
+	"github.com/Amoyaw-Curtis/wt/internal/env"
+	"github.com/Amoyaw-Curtis/wt/internal/fzf"
+	"github.com/Amoyaw-Curtis/wt/internal/git"
 )
 
 var (

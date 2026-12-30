@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"wt-bin/internal/git"
+	"github.com/Amoyaw-Curtis/wt/internal/git"
 )
 
 var rootCmd = &cobra.Command{
