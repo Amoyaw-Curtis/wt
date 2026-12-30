@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"wt-bin/internal/git"
+	"github.com/Amoyaw-Curtis/wt/internal/git"
 )
 
 func PickBranch(wts []git.Worktree, localBranches, remoteBranches []string) (string, error) {

@@ -1,3 +1,4 @@
-wt-bin
+/wt
+/wt-bin
 *.test
 .DS_Store

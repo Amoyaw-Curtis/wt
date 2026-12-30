@@ -1,4 +1,4 @@
-module wt-bin
+module github.com/Amoyaw-Curtis/wt
 
 go 1.27.5
 

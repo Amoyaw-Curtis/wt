@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"wt-bin/internal/git"
+	"github.com/Amoyaw-Curtis/wt/internal/git"
 )
 
 var listCmd = &cobra.Command{
