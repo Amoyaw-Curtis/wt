@@ -17,7 +17,14 @@ go build -o ~/.local/bin/wt .
 Add to `~/.zshrc` (or `~/.bashrc`):
 
 ```zsh
+export PATH="$HOME/go/bin:$PATH"
 eval "$(command wt init zsh)"
+```
+
+Then reload your shell:
+
+```zsh
+source ~/.zshrc
 ```
 
 ## Commands
