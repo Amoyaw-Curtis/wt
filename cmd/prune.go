@@ -44,7 +44,7 @@ func runPrune(cmd *cobra.Command, args []string) error {
 		}
 	}
 
-	defBranch := git.DefaultBranch(mainRoot)
+	defBranch := resolveDefaultBranch(mainRoot)
 	merged, err := git.MergedBranches(mainRoot, defBranch)
 	if err != nil {
 		return err

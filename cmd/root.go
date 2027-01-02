@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
+	"github.com/Amoyaw-Curtis/wt/internal/env"
 	"github.com/Amoyaw-Curtis/wt/internal/git"
 )
 
@@ -25,6 +26,13 @@ func writeCDTarget(dir string) error {
 	}
 	fmt.Println(dir)
 	return nil
+}
+
+func resolveDefaultBranch(mainRoot string) string {
+	if cfg := env.LoadConfig(mainRoot); cfg.DefaultBranch != "" {
+		return cfg.DefaultBranch
+	}
+	return git.DefaultBranch(mainRoot)
 }
 
 func completeBranches(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {

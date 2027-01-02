@@ -115,7 +115,7 @@ func runSwitch(cmd *cobra.Command, args []string) error {
 	default:
 		base := switchFrom
 		if base == "" {
-			base = git.DefaultBranch(mainRoot)
+			base = resolveDefaultBranch(mainRoot)
 		}
 		if _, err := git.Run(mainRoot, "worktree", "add", "-b", branch, targetDir, base); err != nil {
 			return err

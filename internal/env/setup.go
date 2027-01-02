@@ -14,6 +14,7 @@ import (
 )
 
 type Config struct {
+	DefaultBranch   string   `json:"defaultBranch"`
 	EnvMode         string   `json:"envMode"`
 	NodeModulesMode string   `json:"nodeModulesMode"`
 	Copy            []string `json:"copy"`
@@ -33,6 +34,9 @@ func LoadConfig(mainRoot string) Config {
 	if data, err := os.ReadFile(filepath.Join(mainRoot, ".wt.json")); err == nil {
 		var fileCfg Config
 		if err := json.Unmarshal(data, &fileCfg); err == nil {
+			if b := strings.TrimSpace(fileCfg.DefaultBranch); b != "" {
+				cfg.DefaultBranch = b
+			}
 			if fileCfg.EnvMode != "" {
 				cfg.EnvMode = fileCfg.EnvMode
 			}
@@ -53,6 +57,9 @@ func LoadConfig(mainRoot string) Config {
 	}
 	if v := os.Getenv("WT_NODE_MODULES_MODE"); v != "" {
 		cfg.NodeModulesMode = v
+	}
+	if v := strings.TrimSpace(os.Getenv("WT_DEFAULT_BRANCH")); v != "" {
+		cfg.DefaultBranch = v
 	}
 	return cfg
 }

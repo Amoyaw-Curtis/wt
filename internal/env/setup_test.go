@@ -158,3 +158,24 @@ func TestPostCreateHook(t *testing.T) {
 		t.Fatalf("expected postCreate hook to create .hook-ran: %v", err)
 	}
 }
+
+func TestLoadConfigDefaultBranch(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("WT_DEFAULT_BRANCH", "")
+
+	if got := LoadConfig(dir).DefaultBranch; got != "" {
+		t.Fatalf("expected empty DefaultBranch, got %q", got)
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, ".wt.json"), []byte(`{"defaultBranch": " develop "}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := LoadConfig(dir).DefaultBranch; got != "develop" {
+		t.Fatalf("expected DefaultBranch = develop, got %q", got)
+	}
+
+	t.Setenv("WT_DEFAULT_BRANCH", "release")
+	if got := LoadConfig(dir).DefaultBranch; got != "release" {
+		t.Fatalf("expected DefaultBranch = release, got %q", got)
+	}
+}

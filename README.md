@@ -138,11 +138,13 @@ Environment variables:
 - `WT_ENV_MODE`: `copy` (default), `symlink`, or `none`
 - `WT_NODE_MODULES_MODE`: `clone` (default on macOS, APFS CoW), `pnpm`, or `none`
 - `WT_WORKTREE_DIR`: custom base directory for worktrees (defaults to `../.worktrees` beside the main repo)
+- `WT_DEFAULT_BRANCH`: default base/target branch override (overrides `.wt.json` and Git auto-detection)
 
 Optional per-repo `.wt.json` in the main worktree root:
 
 ```json
 {
+  "defaultBranch": "develop",
   "envMode": "copy",
   "nodeModulesMode": "clone",
   "copy": ["apps/*/.env.local"],
