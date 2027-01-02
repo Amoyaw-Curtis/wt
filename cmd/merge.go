@@ -46,7 +46,7 @@ func runMerge(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("cannot determine current branch")
 	}
 
-	target := git.DefaultBranch(mainRoot)
+	target := resolveDefaultBranch(mainRoot)
 	if len(args) > 0 {
 		target = args[0]
 	}
